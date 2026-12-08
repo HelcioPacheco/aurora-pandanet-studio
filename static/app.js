@@ -202,7 +202,7 @@ function updateOutputLayout(){
  if(!output||shared.mode!=='mosaic'||!state.watched.length)return;
  const host=$('mosaicView'),rect=host.getBoundingClientRect();
  const height=Math.max(1,window.innerHeight-rect.top-12);
- const caption=74+(shared.aiSettings?.obsBars===false?0:40);
+ const caption=74+(shared.aiSettings?.obsBars===false?0:38);
  const layout=OutputLayout.grid(state.watched.length,rect.width,height,12,caption);
  host.style.height=height+'px';
  const offset=(rect.width-layout.cols*layout.boardSize-(layout.cols-1)*12)/2;
