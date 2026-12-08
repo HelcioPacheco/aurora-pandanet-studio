@@ -259,7 +259,7 @@ body:not(.output) .analysis-column .game-rail .tile-board { width:128px; max-wid
 .evaluation-bar::before,.evaluation-bar::after { content:''; position:absolute; inset:auto 0 0; height:4px; box-sizing:border-box; border-radius:2px; }
 .evaluation-bar::before { background:#fff; }
 .evaluation-bar::after { z-index:1; border:1px solid var(--accent); }
-.evaluation-bar>i { position:absolute; left:1px; bottom:1px; display:block; height:2px; width:0; max-width:calc(100% - 2px); background:#101416; transition:width .25s ease; }
+.evaluation-bar>i { position:absolute; left:1px; bottom:1px; display:block; height:2px; width:0; max-width:calc(100% - 2px); background:#101416; transition:width .6s ease-in-out; }
 .evaluation-values { display:flex; align-items:center; justify-content:space-between; gap:4px; height:17px; color:var(--text); font-size:10px; line-height:17px; white-space:nowrap; }
 .evaluation-values b { font-weight:500; }
 .evaluation-score { color:var(--muted); font-size:9px; }
@@ -275,7 +275,7 @@ body:not(.output) .analysis-column .game-rail .tile-board { width:128px; max-wid
 /* Thin frame per mosaic tile so each bar visibly belongs to its board. */
 .mosaic .game-tile { border:1px solid var(--line); }
 .mosaic .game-tile.selected { border-color:var(--accent); }
-.mosaic .evaluation-bar { height:34px; min-height:34px; }
+.mosaic .evaluation-bar { height:34px; min-height:34px; margin-bottom:2px; }
 .mosaic .evaluation-bar::before,.mosaic .evaluation-bar::after { height:16px; }
 .mosaic .evaluation-bar::after { border-width:2px; border-radius:3px; }
 .mosaic .evaluation-bar>i { left:2px; bottom:2px; height:12px; max-width:calc(100% - 4px); }

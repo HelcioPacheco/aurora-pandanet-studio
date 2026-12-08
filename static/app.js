@@ -61,6 +61,7 @@ function updateTiles(container,games){
   let child=[...container.children].find(el=>el.dataset.game===String(g.id));
   if(!child||tileKeys.get(child)!==key){
    const template=document.createElement('template');template.innerHTML=tile(g);const next=template.content.firstElementChild;
+   const liveBar=child?.querySelector('.evaluation-bar');if(liveBar)next.querySelector('.evaluation-bar').replaceWith(liveBar);
    if(g.board)BoardPainter.paint(next.querySelector('canvas'),g.board,[],{mini:!output,last:shared.markLastMove!==false,skin:shared.boardSkin});tileKeys.set(next,key);if(child)child.replaceWith(next);child=next;
   }
   child.classList.toggle('selected',g.id===Number(shared.selected));const badge=child.querySelector('.tile-top span');if(badge){const status=state.demo||g.recorded?'GRAVAÇÃO':g.status==='finished'?g.result||'FINALIZADO':g.stale?'ATUALIZANDO':'AO VIVO';badge.textContent=status;}
@@ -201,7 +202,7 @@ function updateOutputLayout(){
  if(!output||shared.mode!=='mosaic'||!state.watched.length)return;
  const host=$('mosaicView'),rect=host.getBoundingClientRect();
  const height=Math.max(1,window.innerHeight-rect.top-12);
- const caption=64+(shared.aiSettings?.obsBars===false?0:34);
+ const caption=64+(shared.aiSettings?.obsBars===false?0:36);
  const layout=OutputLayout.grid(state.watched.length,rect.width,height,12,caption);
  host.style.height=height+'px';
  const offset=(rect.width-layout.cols*layout.boardSize-(layout.cols-1)*12)/2;
