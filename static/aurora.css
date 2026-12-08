@@ -280,7 +280,7 @@ body:not(.output) .analysis-column .game-rail .tile-board { width:128px; max-wid
 /* The grid shows every game equally; the selection stays remembered for Focus but is not highlighted here. */
 .mosaic .game-tile.selected { border-color:var(--line); box-shadow:none; }
 .mosaic .evaluation-bar { height:32px; min-height:32px; margin-bottom:6px; }
-.mosaic .evaluation-bar::before,.mosaic .evaluation-bar::after { height:14px; }
+.mosaic .evaluation-bar::before,.mosaic .evaluation-bar::after { height:14px; border-radius:4px; }
 /* Mosaic text is 2pt larger than the defaults, in the operator window and in the OBS output. */
 .mosaic .tile-top { font-size:calc(10px + 2pt); }
 .mosaic .tile-players { font-size:calc(12px + 2pt); }
@@ -288,7 +288,7 @@ body:not(.output) .analysis-column .game-rail .tile-board { width:128px; max-wid
 .mosaic .evaluation-score { font-size:calc(9px + 2pt); }
 .output .mosaic .tile-top { font-size:calc(9px + 2pt); line-height:calc(12px + 2pt); }
 .output .mosaic .tile-players { font-size:calc(11px + 2pt); line-height:calc(13px + 2pt); }
-.mosaic .evaluation-bar>i { height:12px; }
+.mosaic .evaluation-bar>i { height:12px; border-radius:3px; }
 .output .main-board { width:min(100%,calc(100dvh - 228px)); }
 .ai-options { display:grid; grid-template-columns:1fr 1fr; gap:13px 16px; }
 .ai-options .field-label { margin:0 0 5px; }
