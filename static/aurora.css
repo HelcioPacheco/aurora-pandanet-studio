@@ -277,7 +277,8 @@ body:not(.output) .analysis-column .game-rail .tile-board { width:128px; max-wid
 /* Mosaic boards get a tall bar (12px fill inside a 1px frame) so the evaluation reads at a distance. */
 /* Thin frame per mosaic tile so each bar visibly belongs to its board. */
 .mosaic .game-tile { border:1px solid var(--line); }
-.mosaic .game-tile.selected { border-color:var(--accent); }
+/* The grid shows every game equally; the selection stays remembered for Focus but is not highlighted here. */
+.mosaic .game-tile.selected { border-color:var(--line); box-shadow:none; }
 .mosaic .evaluation-bar { height:32px; min-height:32px; margin-bottom:6px; }
 .mosaic .evaluation-bar::before,.mosaic .evaluation-bar::after { height:14px; }
 /* Mosaic text is 2pt larger than the defaults, in the operator window and in the OBS output. */
