@@ -267,6 +267,10 @@ body:not(.output) .analysis-column .game-rail .tile-board { width:128px; max-wid
 .main-evaluation .evaluation-values { font-size:11px; }
 .main-evaluation .evaluation-score { font-size:10px; }
 .game-tile>.evaluation-bar { margin:0 6px; }
+/* Mosaic boards get a bar twice as tall (8px track) so the evaluation reads at a distance. */
+.mosaic .evaluation-bar { height:26px; min-height:26px; }
+.mosaic .evaluation-bar::before { height:8px; }
+.mosaic .evaluation-bar>i { height:6px; }
 .output .main-board { width:min(100%,calc(100dvh - 228px)); }
 .ai-options { display:grid; grid-template-columns:1fr 1fr; gap:13px 16px; }
 .ai-options .field-label { margin:0 0 5px; }
