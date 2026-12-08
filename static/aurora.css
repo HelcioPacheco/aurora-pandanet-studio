@@ -275,7 +275,7 @@ body:not(.output) .analysis-column .game-rail .tile-board { width:128px; max-wid
 /* Thin frame per mosaic tile so each bar visibly belongs to its board. */
 .mosaic .game-tile { border:1px solid var(--line); }
 .mosaic .game-tile.selected { border-color:var(--accent); }
-.mosaic .evaluation-bar { height:34px; min-height:34px; margin-bottom:2px; }
+.mosaic .evaluation-bar { height:34px; min-height:34px; margin-bottom:6px; }
 .mosaic .evaluation-bar::before,.mosaic .evaluation-bar::after { height:16px; }
 .mosaic .evaluation-bar::after { border-width:2px; border-radius:3px; }
 .mosaic .evaluation-bar>i { left:2px; bottom:2px; height:12px; max-width:calc(100% - 4px); }

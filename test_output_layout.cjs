@@ -17,6 +17,6 @@ for(const [width,height] of [[1244,604],[1884,964],[560,1450],[360,540]]){
 assert.equal(grid(1,1200,700).boardSize,636);
 console.log('Equal-sized OBS boards fit landscape and portrait canvases.');
 
-for(const caption of [64,100])for(const count of [1,4,9,16]){
+for(const caption of [64,104])for(const count of [1,4,9,16]){
  const g=grid(count,1244,604,12,caption);assert.ok(g.rows*(g.boardSize+caption)+(g.rows-1)*12<=604,'visible evaluation values must fit alongside equal boards');
 }
