@@ -219,7 +219,7 @@ dialog::backdrop,[data-theme^="light"] dialog::backdrop { background:#17201c99; 
 
 /* The operator's main position gets priority over the move graph. */
 body:not(.output) .board-surface { grid-template-columns:minmax(0,1fr) minmax(180px,220px); }
-.main-board { max-width:min(100%,clamp(280px,calc(100dvh - 270px),760px)); min-width:0; }
+.main-board { max-width:min(100%,clamp(280px,calc(100dvh - 283px),760px)); min-width:0; }
 body:not(.output) .move-tree-panel { height:clamp(280px,calc(100dvh - 270px),600px); }
 .tool-buttons { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; margin-top:2px; }
 .tool-buttons .tool-button { display:grid; place-items:center; min-width:0; min-height:32px; padding:5px; background:transparent; border:1px solid var(--line); border-radius:4px; color:var(--text); }
@@ -270,9 +270,12 @@ body:not(.output) .analysis-column .game-rail .tile-board { width:128px; max-wid
 .evaluation-bar.ai-pending::after { border-color:var(--line); }
 .evaluation-bar.ai-pending>i { visibility:hidden; transition:none; }
 .evaluation-bar.ai-pending .evaluation-values { color:var(--muted); }
-.main-evaluation { margin:0 12px 3px; }
-.main-evaluation .evaluation-values { font-size:11px; }
-.main-evaluation .evaluation-score { font-size:10px; }
+/* Focus view uses the same tall, rounded bar as the mosaic: 12px fill inside a 1px frame, 6px above the board, legend 2pt larger. */
+.main-evaluation { margin:0 12px 6px; height:32px; min-height:32px; }
+.main-evaluation::before,.main-evaluation::after { height:14px; border-radius:4px; }
+.main-evaluation>i { height:12px; border-radius:3px; }
+.main-evaluation .evaluation-values { font-size:calc(11px + 2pt); }
+.main-evaluation .evaluation-score { font-size:calc(10px + 2pt); }
 .game-tile>.evaluation-bar { margin:0 6px; }
 /* Mosaic boards get a tall bar (12px fill inside a 1px frame) so the evaluation reads at a distance. */
 /* Thin frame per mosaic tile so each bar visibly belongs to its board. */
@@ -289,7 +292,7 @@ body:not(.output) .analysis-column .game-rail .tile-board { width:128px; max-wid
 .output .mosaic .tile-top { font-size:calc(9px + 2pt); line-height:calc(12px + 2pt); }
 .output .mosaic .tile-players { font-size:calc(11px + 2pt); line-height:calc(13px + 2pt); }
 .mosaic .evaluation-bar>i { height:12px; border-radius:3px; }
-.output .main-board { width:min(100%,calc(100dvh - 228px)); }
+.output .main-board { width:min(100%,calc(100dvh - 241px)); }
 .ai-options { display:grid; grid-template-columns:1fr 1fr; gap:13px 16px; }
 .ai-options .field-label { margin:0 0 5px; }
 .ai-check { display:flex; align-items:center; gap:8px; font-size:12px; }
