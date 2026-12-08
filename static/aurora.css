@@ -262,6 +262,9 @@ body:not(.output) .analysis-column .game-rail .tile-board { width:128px; max-wid
 .evaluation-bar>i { position:absolute; left:1px; bottom:1px; display:block; height:2px; width:0; max-width:calc(100% - 2px); background:#101416; transition:width .6s ease-in-out; }
 .evaluation-values { display:flex; align-items:center; justify-content:space-between; gap:4px; height:17px; color:var(--text); font-size:10px; line-height:17px; white-space:nowrap; }
 .evaluation-values b { font-weight:500; }
+.evaluation-values [data-stone="B"]::before,.evaluation-values [data-stone="W"]::before { content:''; display:inline-block; box-sizing:border-box; width:.72em; height:.72em; border-radius:50%; margin-inline-end:.3em; vertical-align:baseline; border:1px solid #78858a; }
+.evaluation-values [data-stone="B"]::before { background:#101416; }
+.evaluation-values [data-stone="W"]::before { background:#f3f1e8; }
 .evaluation-score { color:var(--muted); font-size:9px; }
 .evaluation-bar.ai-pending::before { background:var(--line); }
 .evaluation-bar.ai-pending::after { border-color:var(--line); }
@@ -278,6 +281,13 @@ body:not(.output) .analysis-column .game-rail .tile-board { width:128px; max-wid
 .mosaic .evaluation-bar { height:34px; min-height:34px; margin-bottom:6px; }
 .mosaic .evaluation-bar::before,.mosaic .evaluation-bar::after { height:16px; }
 .mosaic .evaluation-bar::after { border-width:2px; border-radius:3px; }
+/* Mosaic text is 2pt larger than the defaults, in the operator window and in the OBS output. */
+.mosaic .tile-top { font-size:calc(10px + 2pt); }
+.mosaic .tile-players { font-size:calc(12px + 2pt); }
+.mosaic .evaluation-values { font-size:calc(10px + 2pt); }
+.mosaic .evaluation-score { font-size:calc(9px + 2pt); }
+.output .mosaic .tile-top { font-size:calc(9px + 2pt); line-height:calc(12px + 2pt); }
+.output .mosaic .tile-players { font-size:calc(11px + 2pt); line-height:calc(13px + 2pt); }
 .mosaic .evaluation-bar>i { left:2px; bottom:2px; height:12px; max-width:calc(100% - 4px); }
 .output .main-board { width:min(100%,calc(100dvh - 228px)); }
 .ai-options { display:grid; grid-template-columns:1fr 1fr; gap:13px 16px; }

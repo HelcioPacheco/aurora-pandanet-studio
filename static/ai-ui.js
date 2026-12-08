@@ -49,6 +49,8 @@ const AuroraAI=(()=>{
  // Last shown value per bar. While a new position is still being evaluated the bar keeps it,
  // so the fill slides from the old value to the new one instead of blanking out on every move.
  const held=new WeakMap();
+ // The stone glyph (● ○) is drawn by CSS from data-stone so it can match the height of the digits.
+ function legend(el,text){const m=/^([●○])\s*/.exec(text);el.textContent=m?text.slice(m[0].length):text;el.dataset.stone=m?(m[1]==='●'?'B':'W'):'';}
  function bar(node,result,owner){
   const s=config();node.hidden=output&&!s.obsBars;let fraction=s.enabled?AiCore.fraction(result,s.metric):null;
   let values=AiCore.values(s.enabled?result:null,I18n.locale||'en');const prev=held.get(node);
@@ -58,7 +60,7 @@ const AuroraAI=(()=>{
   node.classList.toggle('ai-pending',fraction===null);node.setAttribute('role','img');
   const text=!s.enabled?tr('aiOff','IA desativada'):result?.error||(AiCore.valid(result)?AiCore.label(result,s.metric):tr('aiWaiting','Aguardando avaliação'));
   const detail=s.enabled&&result&&!result.error?' · '+result.visits+' '+tr('aiVisits','visitas')+' · komi '+result.komi+(result.assumedKomi?' ('+tr('aiDefault','padrão')+')':''):'';
-  node.querySelector('.evaluation-black').textContent=values.black;node.querySelector('.evaluation-white').textContent=values.white;node.querySelector('.evaluation-score').textContent=values.score;
+  legend(node.querySelector('.evaluation-black'),values.black);legend(node.querySelector('.evaluation-white'),values.white);legend(node.querySelector('.evaluation-score'),values.score);
   node.querySelector('.evaluation-score').title=tr('aiScore','Vantagem em pontos');
   node.title=text+detail;node.setAttribute('aria-label',text+detail);node.querySelector('i').style.width=(fraction===null?0:100*fraction)+'%';
  }
