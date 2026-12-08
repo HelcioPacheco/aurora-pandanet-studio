@@ -255,12 +255,16 @@ body:not(.output) .analysis-column .game-rail .tile-board { width:128px; max-wid
 #aiToggle.active { border-color:var(--accent); background:var(--hover); }
 #aiMove { margin-inline-start:auto; font-family:var(--mono); font-size:11px; color:var(--accent); }
 .evaluation-bar { position:relative; display:block; box-sizing:border-box; height:22px; min-height:22px; padding:0; background:none; border:0; overflow:hidden; font-variant-numeric:tabular-nums; direction:ltr; }
-.evaluation-bar::before { content:''; position:absolute; inset:auto 0 0; height:4px; box-sizing:border-box; background:#fff; border:1px solid #919b9f; border-radius:2px; }
-.evaluation-bar>i { position:absolute; left:0; bottom:1px; display:block; height:2px; width:0; background:#101416; transition:width .25s ease; }
+/* Track (white), fill (black) and frame are separate layers: the frame sits on top so the fill never hides it. */
+.evaluation-bar::before,.evaluation-bar::after { content:''; position:absolute; inset:auto 0 0; height:4px; box-sizing:border-box; border-radius:2px; }
+.evaluation-bar::before { background:#fff; }
+.evaluation-bar::after { z-index:1; border:1px solid var(--accent); }
+.evaluation-bar>i { position:absolute; left:1px; bottom:1px; display:block; height:2px; width:0; max-width:calc(100% - 2px); background:#101416; transition:width .25s ease; }
 .evaluation-values { display:flex; align-items:center; justify-content:space-between; gap:4px; height:17px; color:var(--text); font-size:10px; line-height:17px; white-space:nowrap; }
 .evaluation-values b { font-weight:500; }
 .evaluation-score { color:var(--muted); font-size:9px; }
-.evaluation-bar.ai-pending::before { background:var(--line); border-color:var(--line); }
+.evaluation-bar.ai-pending::before { background:var(--line); }
+.evaluation-bar.ai-pending::after { border-color:var(--line); }
 .evaluation-bar.ai-pending>i { visibility:hidden; transition:none; }
 .evaluation-bar.ai-pending .evaluation-values { color:var(--muted); }
 .main-evaluation { margin:0 12px 3px; }
@@ -272,7 +276,7 @@ body:not(.output) .analysis-column .game-rail .tile-board { width:128px; max-wid
 .mosaic .game-tile { border:1px solid var(--line); }
 .mosaic .game-tile.selected { border-color:var(--accent); }
 .mosaic .evaluation-bar { height:26px; min-height:26px; }
-.mosaic .evaluation-bar::before { height:8px; }
+.mosaic .evaluation-bar::before,.mosaic .evaluation-bar::after { height:8px; }
 .mosaic .evaluation-bar>i { height:6px; }
 .output .main-board { width:min(100%,calc(100dvh - 228px)); }
 .ai-options { display:grid; grid-template-columns:1fr 1fr; gap:13px 16px; }
