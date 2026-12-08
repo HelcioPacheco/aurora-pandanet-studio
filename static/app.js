@@ -58,16 +58,21 @@ function updateTiles(container,games){
  for(const child of [...container.children])if(!wanted.has(child.dataset.game))child.remove();
  games.forEach((g,index)=>{
   const key=JSON.stringify([shared.markLastMove!==false,shared.boardSkin,g.id,state.demo,g.board,g.board_error,g.status,g.stale,g.result,g.black_player,g.white_player]);
-  let child=[...container.children].find(el=>el.dataset.game===String(g.id));
+  let child=[...container.children].find(el=>el.dataset.game===String(g.id)),fresh=false;
   if(!child||tileKeys.get(child)!==key){
    const template=document.createElement('template');template.innerHTML=tile(g);const next=template.content.firstElementChild;
    const liveBar=child?.querySelector('.evaluation-bar');if(liveBar)next.querySelector('.evaluation-bar').replaceWith(liveBar);
-   if(g.board)BoardPainter.paint(next.querySelector('canvas'),g.board,[],{mini:!output,last:shared.markLastMove!==false,skin:shared.boardSkin});tileKeys.set(next,key);if(child)child.replaceWith(next);child=next;
+   tileKeys.set(next,key);if(child)child.replaceWith(next);child=next;fresh=true;
   }
   child.classList.toggle('selected',g.id===Number(shared.selected));const badge=child.querySelector('.tile-top span');if(badge){const status=state.demo||g.recorded?'GRAVAÇÃO':g.status==='finished'?g.result||'FINALIZADO':g.stale?'ATUALIZANDO':'AO VIVO';badge.textContent=status;}
   if(container.children[index]!==child)container.insertBefore(child,container.children[index]||null);
+  // Paint once the tile is in the page, so the bitmap can match the board's on-screen size.
+  if(fresh&&g.board)paintTile(child.querySelector('canvas'),g.board,{mini:!output,last:shared.markLastMove!==false,skin:shared.boardSkin});
  });
 }
+const tilePaints=new WeakMap();
+const tileResize=typeof ResizeObserver!=='undefined'?new ResizeObserver(entries=>{for(const {target} of entries){const job=tilePaints.get(target);if(job&&BoardPainter.resolutionFor(target,job.opts.mini)!==target.width)BoardPainter.paint(target,job.board,[],job.opts);}}):null;
+function paintTile(canvas,board,opts){BoardPainter.paint(canvas,board,[],opts);tilePaints.set(canvas,{board,opts});tileResize?.observe(canvas);}
 function selectGame(id){shared.selected=Number(id);shared.mode='focus';share();render();}
 function renderAvailable(){if(typeof renderWatchTeam==='function')renderWatchTeam();if(['join','connect'].includes(state.pending)){const loading='<div class="sidebar-empty">Carregando as partidas da sala…</div>';if(rendered.available!==loading){$('availableList').innerHTML=loading;rendered.available=loading;}return;}const q=$('searchInput').value.toLowerCase(),watched=new Set(state.watched.map(g=>g.id));const source=typeof teamAvailableGames==='function'?teamAvailableGames():state.available;const games=source.filter(g=>`${g.id} ${g.black} ${g.white}`.toLowerCase().includes(q));const html=games.length?games.map(g=>`<article class="available-game"><div class="row spread"><small>PARTIDA #${g.id}</small><small>${g.move_count} lances</small></div><div class="opponents"><span><i class="stone B"></i>${esc(g.black)}</span><small>${esc(g.black_rank)}</small></div><div class="opponents"><span><i class="stone W"></i>${esc(g.white)}</span><small>${esc(g.white_rank)}</small></div><button data-observe="${g.id}" ${watched.has(g.id)||(state.opening_ids||[]).includes(g.id)||state.pending==='observe'?'disabled':''}>${watched.has(g.id)?'✓ Acompanhando':state.pending==='observe'?'Abrindo…':'+ Acompanhar'}</button></article>`).join(''):`<div class="sidebar-empty">${state.demo?'Conecte ao Pandanet para escolher partidas ao vivo.':state.connection==='connected'?'Nenhuma partida encontrada nesta sala.':'Conecte ao servidor para ver as salas e partidas disponíveis.'}</div>`;if(html!==rendered.available){$('availableList').innerHTML=html;rendered.available=html;}}
 function render(){if(typeof renderLeagueContext==='function')renderLeagueContext();if(!state.watched.some(g=>g.id===Number(shared.selected))){shared.selected=state.watched[0]?.id??null;if(!output)share();}
