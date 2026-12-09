@@ -46,20 +46,28 @@ const AuroraAI=(()=>{
  function configure(patch){failed=false;const previous=config();shared.aiSettings=AiCore.settings({...previous,...patch});const s=config();if(!s.enabled){stop();status('off',tr('aiOff','IA desativada'));}else{errors.clear();refresh();}publish();}
  function currentEvaluation(){if(!current())return null;try{const p=describe(current(),view(current()));return shared.aiFocus?.key===p.key?shared.aiFocus.result:shared.aiLive?.[current().id]?.key===p.key?shared.aiLive[current().id]:null;}catch{return null;}}
  function suggestion(){const s=config();if(!s.enabled||!s.showSuggestion||output&&!s.obsSuggestion)return null;const r=currentEvaluation();if(!r||r.error||r.best<0||r.best>=361)return null;return {type:'ai',x:r.best%19,y:Math.floor(r.best/19),color:'#2981b7'};}
- function bar(node,result){
-  const s=config();node.hidden=output&&!s.obsBars;const fraction=s.enabled?AiCore.fraction(result,s.metric):null;
+ // Last shown value per bar. While a new position is still being evaluated the bar keeps it,
+ // so the fill slides from the old value to the new one instead of blanking out on every move.
+ const held=new WeakMap();
+ // The stone glyph (● ○) is drawn by CSS from data-stone so it can match the height of the digits.
+ function legend(el,text){const m=/^([●○])\s*/.exec(text);el.textContent=m?text.slice(m[0].length):text;el.dataset.stone=m?(m[1]==='●'?'B':'W'):'';}
+ function bar(node,result,owner){
+  const s=config();node.hidden=output&&!s.obsBars;let fraction=s.enabled?AiCore.fraction(result,s.metric):null;
+  let values=AiCore.values(s.enabled?result:null,I18n.locale||'en');const prev=held.get(node);
+  if(fraction!==null)held.set(node,{owner,fraction,values});
+  else if(s.enabled&&!result?.error&&prev&&prev.owner===owner){fraction=prev.fraction;values=prev.values;}
+  else held.delete(node);
   node.classList.toggle('ai-pending',fraction===null);node.setAttribute('role','img');
   const text=!s.enabled?tr('aiOff','IA desativada'):result?.error||(AiCore.valid(result)?AiCore.label(result,s.metric):tr('aiWaiting','Aguardando avaliação'));
   const detail=s.enabled&&result&&!result.error?' · '+result.visits+' '+tr('aiVisits','visitas')+' · komi '+result.komi+(result.assumedKomi?' ('+tr('aiDefault','padrão')+')':''):'';
-  const values=AiCore.values(s.enabled?result:null,I18n.locale||'en');
-  node.querySelector('.evaluation-black').textContent=values.black;node.querySelector('.evaluation-white').textContent=values.white;node.querySelector('.evaluation-score').textContent=values.score;
+  legend(node.querySelector('.evaluation-black'),values.black);legend(node.querySelector('.evaluation-white'),values.white);legend(node.querySelector('.evaluation-score'),values.score);
   node.querySelector('.evaluation-score').title=tr('aiScore','Vantagem em pontos');
   node.title=text+detail;node.setAttribute('aria-label',text+detail);node.querySelector('i').style.width=(fraction===null?0:100*fraction)+'%';
  }
  function widgets(){
   const s=config(),r=currentEvaluation();
-  if($('mainEvaluation'))bar($('mainEvaluation'),r);
-  document.querySelectorAll('[data-game]').forEach(tile=>{const node=tile.querySelector('.evaluation-bar');if(node){let result=shared.aiLive?.[tile.dataset.game]||null;const g=state.watched.find(g=>String(g.id)===tile.dataset.game);try{if(result&&!result.error&&result.key!==describe(g,null).key)result=null;}catch{result=null;}bar(node,result);}});
+  if($('mainEvaluation'))bar($('mainEvaluation'),r,current()?.id);
+  document.querySelectorAll('[data-game]').forEach(tile=>{const node=tile.querySelector('.evaluation-bar');if(node){let result=shared.aiLive?.[tile.dataset.game]||null;const g=state.watched.find(g=>String(g.id)===tile.dataset.game);try{if(result&&!result.error&&result.key!==describe(g,null).key)result=null;}catch{result=null;}bar(node,result,tile.dataset.game);}});
   $('aiToggle').classList.toggle('active',s.enabled&&s.showSuggestion);$('aiToggle').setAttribute('aria-pressed',String(s.enabled&&s.showSuggestion));
   $('aiMove').textContent=s.enabled&&s.showSuggestion&&r&&!r.error?AiCore.point(r.best):'';
   const phase=shared.aiStatus?.phase;$('aiStatus').textContent=phase==='ready'?tr('aiReady','IA pronta')+' · b18 · '+shared.aiStatus.backend:phase==='loading'?tr('aiLoading','Carregando KataGo b18…'):phase==='error'?shared.aiStatus.message:tr('aiOff','IA desativada');
